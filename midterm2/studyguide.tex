@@ -1,0 +1,359 @@
+\documentclass{exam}
+\usepackage{../shah350}
+
+\hypersetup{colorlinks=true, linktoc=section, linkcolor=blue}
+
+\pagestyle{headandfoot}
+\firstpageheadrule
+\runningheadrule
+\firstpageheader{Prof. Lepowsky \\ Linear Algebra}{Exam \#2 Study Guide}{Jeevan Shah}
+\runningheader{Linear Algebra \\ Exam \#2 Study Guide}{}{Shah}
+\firstpagefooter{}{\thepage}{}
+\runningfooter{ }{\thepage}{ }
+
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\Id}{\mathrm{I}}
+
+\begin{document}
+
+\section{Exam overview}
+
+\begin{impbox}{Problems announced by Prof.\ Lepowsky}
+  \begin{enumerate}
+    \item \textbf{Replacement Theorem.} Prove that $m \le n$ and that some $H \subseteq G$ with exactly $n - m$ vectors has $L \cup H$ spanning $V$. (You need not write out the $m = 1$ case if your inductive step includes it.)
+    \item \textbf{Uniqueness of RREF.} Formulate and prove that the RREF of an $m \times n$ matrix over $\FF$ is unique; along the way, state and sketch a proof of the Column Correspondence Principle.
+  \end{enumerate}
+  Full written proofs of both are in \texttt{midterm2/main.tex}.
+\end{impbox}
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}p{6.4cm}p{3.4cm}p{2.6cm}@{}}
+    \hline
+    \textbf{Topic} & \textbf{Notes / book} & \textbf{Homework} \\ \hline
+    Span, independence, sums and direct sums & Secs.\ 1.3--1.5 & HW4, HW5 \\
+    Linear maps, matrix representations, isomorphisms & Secs.\ 2.1--2.4 & HW4, HW6 \\
+    Change of coordinates, similarity & Lecture 12 & HW6 \\
+    RREF theory, Column Correspondence Principle, dimension & Lecture 13 (+ continuation) & HW6 (Ch.\ 3) \\
+    Determinants & Lectures 14--15 & HW7 \\
+    Eigenvalues, characteristic polynomial, diagonalization & Lectures 16--17 & HW8 \\
+    Invariant and cyclic subspaces, Cayley--Hamilton & Lectures 18--19 & HW9 \\
+    Generalized eigenvectors, Jordan canonical form & Lectures 20--21 & HW10 \\ \hline
+  \end{tabular}
+\end{center}
+
+\section{Fact sheet}
+
+\subsection*{Span, independence, sums (HW4, HW5)}
+\begin{itemize}
+  \item $\Span{\varnothing} = \{0\}$. In general $\Span{S_1 \cap S_2} \subseteq \Span{S_1} \cap \Span{S_2}$ and the inclusion can be strict: in $\RR^2$ take $S_1 = \{e_1\}$, $S_2 = \{2e_1\}$ (HW 1.4.15).
+  \item A list $u_1, \dots, u_n$ is linearly dependent iff $u_1 = 0$ or $u_{k+1} \in \Span{u_1, \dots, u_k}$ for some $k$ (HW 1.5.15).
+  \item $W_1 + W_2 = \{w_1 + w_2\}$ is the smallest subspace containing $W_1$ and $W_2$. $V = W_1 \oplus W_2$ iff $V = W_1 + W_2$ and $W_1 \cap W_2 = \{0\}$ iff every $v \in V$ is uniquely $w_1 + w_2$ (HW 1.3.30).
+  \item If $V = W_1 + \cdots + W_k$, then $V = W_1 \oplus \cdots \oplus W_k$ iff $\dim V = \sum \dim W_i$ iff the union of bases of the $W_i$ is a basis of $V$ (HW 5.2.21).
+\end{itemize}
+
+\subsection*{Linear maps and matrices (HW4, HW6)}
+\begin{itemize}
+  \item $N(T)$ and $R(T)$ are subspaces; $T$ is one-to-one iff $N(T) = \{0\}$; $\text{nullity}(T) + \text{rank}(T) = \dim V$.
+  \item $T$ is an isomorphism iff it maps a basis (equivalently every basis) of $V$ to a basis of $W$ (HW 2.4.15). Isomorphisms preserve independence and spanning. Finite-dimensional $V \cong W$ iff $\dim V = \dim W$; any $V$ with an $n$-element basis is isomorphic to $\FF^n$.
+  \item $[T]_\beta^\gamma$ has $j$th column $[T(b_j)]_\gamma$. Then $[T(v)]_\gamma = [T]_\beta^\gamma [v]_\beta$ and $[UT]_\beta^\delta = [U]_\gamma^\delta [T]_\beta^\gamma$. $T$ is invertible iff $[T]_\beta^\gamma$ is, and then $[T^{-1}] = [T]^{-1}$. Also $[L_A]_{\text{std}} = A$.
+\end{itemize}
+
+\subsection*{Change of coordinates (Lecture 12)}
+\begin{thm}{2.22 and 2.23}
+  Let $\beta, \beta'$ be ordered bases of $V$ and $Q = [I_V]_{\beta'}^{\beta}$ (the $j$th column of $Q$ is the $j$th vector of $\beta'$ written in $\beta$-coordinates). Then $Q$ is invertible and
+  \[
+    [v]_\beta = Q[v]_{\beta'}, \qquad [T]_{\beta'} = Q^{-1}[T]_\beta Q.
+  \]
+\end{thm}
+\begin{itemize}
+  \item \textbf{Corollary:} for $A \in M_{n \times n}(\FF)$ and an ordered basis $\gamma$ of $\FF^n$, if $Q$ has the vectors of $\gamma$ as its columns then $[L_A]_\gamma = Q^{-1}AQ$.
+  \item $A$ is similar to $B$ if $B = Q^{-1}AQ$ for some invertible $Q$ (an equivalence relation). $[T]_\beta$ and $[T]_{\beta'}$ are always similar.
+  \item To invert $A$: $(A \mid \Id_n) \xrightarrow{\text{RREF}} (\Id_n \mid A^{-1})$.
+\end{itemize}
+
+\subsection*{RREF theory and dimension (Lecture 13)}
+\begin{thm}{Column Correspondence Principle}
+  If $A, B$ are row-equivalent $m \times n$ matrices, then for all scalars $c_j$:
+  $\sum c_j a_j = 0 \iff \sum c_j b_j = 0$. That is, $\Nul{A} = \Nul{B}$.
+\end{thm}
+\begin{itemize}
+  \item Consequently every linear dependence or independence statement about columns of $A$ holds for the corresponding columns of $B$, with the same coefficients. (Independence is a statement about the \emph{sequence} of columns, not the set.)
+  \item The RREF $R$ of $A$ is unique. The pivot columns of $A$ (those where $R$ has pivots) form a basis of $\Col{A}$. Each non-pivot column of $R$ is $\sum_{j_i < j} R_{ij}\, \e_i$ (a combination of earlier pivot columns, with the entries as coefficients), and $A$'s column expands in its earlier pivot columns with the same coefficients.
+  \item \textbf{Fast RREF.} Go left to right: column $j$ is a new pivot ($\e_{r+1}$) iff it is not a combination of the earlier pivot columns; otherwise its entries are the coefficients. E.g.
+  \[
+    A = \mat{2 & 4 & 0 & 0 & 2 \\ 7 & 14 & 0 & 0 & 7 \\ 4 & 8 & 3 & 9 & 10 \\ 8 & 16 & 6 & 18 & 20}
+    \;\Rightarrow\;
+    \text{rref}(A) = \mat{1 & 2 & 0 & 0 & 1 \\ 0 & 0 & 1 & 3 & 2 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0}
+  \]
+  since $a_2 = 2a_1$, $a_4 = 3a_3$, $a_5 = a_1 + 2a_3$.
+  \item In $\FF^n$: an independent set has $\le n$ elements and if it has $n$ it is a basis; a spanning set has $\ge n$ elements and if it has $n$ it is a basis. These transfer to any $V$ with a finite basis via an isomorphism with $\FF^n$, which makes $\dim V$ well-defined.
+  \item $\text{rank}(A)$ was \emph{defined} as the number of pivots of $\text{rref}(A)$; it equals $\dim \Col{A}$ because the pivot columns form a basis.
+\end{itemize}
+
+\subsection*{Determinants (Lectures 14--15, HW7)}
+\begin{itemize}
+  \item Cofactor expansion along any row or column; $\det(\Id) = 1$; $\det(A^t) = \det(A)$.
+  \item Linear in each row (so scaling one row by $c$ scales $\det$ by $c$, and $\det(cA) = c^n \det(A)$).
+  \item Row swap $\Rightarrow$ $\det \mapsto -\det$. Adding a multiple of one row to another $\Rightarrow$ $\det$ unchanged. Two equal rows $\Rightarrow \det = 0$. Same for columns.
+  \item Triangular matrix: $\det$ = product of the diagonal. Block upper triangular: $\det\mat{C & D \\ O & E} = \det(C)\det(E)$.
+  \item $\det(AB) = \det(A)\det(B)$; $A$ invertible iff $\det(A) \ne 0$, and then $\det(A^{-1}) = 1/\det(A)$.
+  \item Similar matrices have equal determinants: $\det(Q^{-1}AQ) = \det(A)$.
+  \item In general $\det(A + B) \ne \det(A) + \det(B)$.
+  \item For $2 \times 2$ (HW 4.1.11): a function $\delta$ that is linear in each row, vanishes on equal rows and has $\delta(\Id) = 1$ equals $\det$; check it on elementary matrices and the four cases $\mat{a&0\\0&d}$, $\mat{0&b\\c&0}$, $\mat{a&0\\c&0}$, $\mat{0&b\\0&d}$.
+  \item $0$ is an eigenvalue of $A$ iff $\det(A) = 0$.
+\end{itemize}
+
+\subsection*{Eigenvalues and diagonalization (Lectures 16--17, HW8)}
+\begin{itemize}
+  \item $v \ne 0$ with $T(v) = \lambda v$ is an eigenvector; an eigenvector determines its eigenvalue. $E_\lambda = N(T - \lambda I)$ is the eigenspace (for a matrix, $\Nul{A - \lambda I}$); $E_0 = N(T)$.
+  \item \textbf{Theorem 5.2:} $\lambda$ is an eigenvalue of $A$ iff $\det(A - \lambda \Id) = 0$. The characteristic polynomial $f(t) = \det(A - t\Id)$ has degree $n$ and leading term $(-1)^n t^n$.
+  \item $f$ and $\det$ are the same for similar matrices, so $\det(T)$ and $f_T(t) = \det([T]_\beta - t\Id)$ do not depend on $\beta$.
+  \item \textbf{Theorem 5.5:} eigenvectors for distinct eigenvalues are independent (a union of independent sets $S_i \subseteq E_{\lambda_i}$ is independent). If $\dim V = n$ and $T$ has $n$ distinct eigenvalues, $T$ is diagonalizable.
+  \item \textbf{Diagonalizability test:} $T$ (or $A$) is diagonalizable iff (1) $f$ splits over $\FF$, and (2) for each eigenvalue, $\text{mult}(\lambda) = \dim E_\lambda = \text{nullity}(A - \lambda\Id)$. Failures: $\mat{0&1\\-1&0}$ over $\RR$ (does not split) and $\mat{3&1\\0&3}$ (mult $2$ but $\dim E_3 = 1$).
+  \item Diagonalizing: for each eigenvalue take a basis of $\Nul{A - \lambda\Id}$; the union is a basis of $\FF^n$ iff $A$ is diagonalizable. If the columns of $Q$ are these vectors in order, then $Q^{-1}AQ = D$ with $D_{jj}$ the matching eigenvalues.
+  \item For an operator $T$: pick a basis $\beta$, work with $A = [T]_\beta$, then convert eigenvectors back with the coordinate map.
+\end{itemize}
+
+\subsection*{Invariant subspaces and Cayley--Hamilton (Lectures 18--19, HW9)}
+\begin{itemize}
+  \item $W$ is $T$-invariant if $T(W) \subseteq W$. Examples: $\{0\}$, $V$, $R(T)$, $N(T)$, every $E_\lambda$. The restriction $T_W : W \to W$ is a linear operator.
+  \item The $T$-cyclic subspace generated by $x$ is $W = \Span{x, T(x), T^2(x), \dots}$; it is the smallest $T$-invariant subspace containing $x$.
+  \item \textbf{Thm 5.20:} if $W$ is $T$-invariant, then $f_{T_W}$ divides $f_T$.
+  \item \textbf{Thm 5.21:} for $v \ne 0$ and $W$ the cyclic subspace of $v$ with $k = \dim W$: (a) $\{v, T(v), \dots, T^{k-1}(v)\}$ is a basis of $W$; (b) if $a_0 v + a_1 T(v) + \cdots + a_{k-1}T^{k-1}(v) + T^k(v) = 0$, then $f_{T_W}(t) = (-1)^k(a_0 + a_1 t + \cdots + a_{k-1}t^{k-1} + t^k)$.
+  \item \textbf{Thm 5.22 (Cayley--Hamilton):} $f_T(T) = T_0$, and $f_A(A) = O$ for matrices.
+  \item If $f(t) = c_n t^n + \cdots + c_1 t + c_0$ then $c_0 = f(0) = \det(A)$. If $A$ is invertible, $f(A) = O$ gives
+  \[
+    A^{-1} = -\tfrac{1}{c_0}\left(c_n A^{n-1} + \cdots + c_2 A + c_1 \Id\right) \qquad (\text{HW 5.4\#18}).
+  \]
+\end{itemize}
+
+\subsection*{Jordan canonical form (Lectures 20--21, HW10)}
+\begin{itemize}
+  \item Assume $f$ splits. A Jordan block is $\lambda$ on the diagonal with $1$'s just \emph{above} it. $J$ is a block diagonal matrix of Jordan blocks (diagonal matrices are the case of all $1 \times 1$ blocks). Keep blocks of the same eigenvalue adjacent.
+  \item $x \ne 0$ is a \emph{generalized eigenvector} for $\lambda$ if $(T - \lambda I)^p(x) = 0$ for some $p \ge 1$. $K_\lambda = \{x : (T - \lambda I)^p(x) = 0 \text{ for some } p\}$ is a $T$-invariant subspace.
+  \item With $p$ minimal, the \textbf{cycle} generated by $x$ is $\{(T - \lambda I)^{p-1}x, \dots, (T - \lambda I)x, x\}$. The first vector (initial vector) is a true eigenvector; $x$ is the end vector; the length is $p$.
+  \item \textbf{Thm 7.2/7.4:} if $\lambda$ has multiplicity $m$, then $\dim K_\lambda = m$ and $K_\lambda = N((T - \lambda I)^m)$.
+  \item \textbf{Thm 7.5, 7.7:} $K_\lambda$ has a basis that is a disjoint union of cycles; if $\beta$ is a disjoint union of cycles, it is a Jordan canonical basis and each cycle gives one Jordan block.
+  \item Number of blocks for $\lambda$ $= \dim E_\lambda$; sizes of these blocks add up to $\text{mult}(\lambda)$.
+  \item Possible $J$ for $f(t) = (t - 5)^4$ (larger blocks first): sizes $(4)$, $(3,1)$, $(2,2)$, $(2,1,1)$, $(1,1,1,1)$.
+\end{itemize}
+
+\section{Proofs to know}
+
+The two announced proofs (Replacement Theorem, RREF uniqueness with the Column Correspondence Principle) are in \texttt{main.tex}. These are the other proofs that appear in the lectures.
+
+\subsection*{Change of coordinates (Thms 2.22, 2.23)}
+\begin{proof}
+  $Q = [I_V]_{\beta'}^{\beta}$ is invertible because $I_V$ is invertible (Thm 2.18). For $v \in V$,
+  $[v]_\beta = [I_V(v)]_\beta = [I_V]_{\beta'}^{\beta}[v]_{\beta'} = Q[v]_{\beta'}$ (Thm 2.14).
+  For 2.23: since $T = IT = TI$,
+  \[
+    Q[T]_{\beta'} = [I]_{\beta'}^{\beta}[T]_{\beta'}^{\beta'} = [IT]_{\beta'}^{\beta} = [TI]_{\beta'}^{\beta} = [T]_\beta^\beta [I]_{\beta'}^{\beta} = [T]_\beta Q,
+  \]
+  so $[T]_{\beta'} = Q^{-1}[T]_\beta Q$. For $T = L_A$ and $\beta$ the standard basis, $[L_A]_\beta = A$ and $Q$ has the vectors of $\gamma$ as columns, giving $[L_A]_\gamma = Q^{-1}AQ$.
+\end{proof}
+
+\subsection*{Invertible iff $\det \ne 0$ (Lecture 14--15)}
+\begin{proof}
+  If $A$ is invertible, $\det(A)\det(A^{-1}) = \det(\Id) = 1$, so $\det(A) \ne 0$ and $\det(A^{-1}) = 1/\det(A)$.
+  If $A$ is not invertible, then $\text{rank}(A) < n$, so $R = \text{rref}(A)$ has a zero row and $\det(R) = 0$ (expand along that row). Each elementary row operation multiplies the determinant by a nonzero scalar, so $\det(A) = c\det(R)$ with $c \ne 0$, hence $\det(A) = 0$.
+\end{proof}
+
+\subsection*{Eigenvalues and the characteristic polynomial (Thm 5.2, Lecture 16)}
+\begin{proof}
+  $\lambda$ is an eigenvalue $\iff$ there is $v \ne 0$ with $(A - \lambda\Id)v = 0$ $\iff$ $\Nul{A - \lambda\Id} \ne \{0\}$ $\iff$ $A - \lambda\Id$ is not invertible $\iff$ $\det(A - \lambda\Id) = 0$.
+\end{proof}
+\begin{proof}[Characteristic polynomial does not depend on the basis]
+  Similar matrices have the same determinant:
+  \[
+    \det(Q^{-1}AQ) = \det(Q)^{-1}\det(A)\det(Q) = \det(A).
+  \]
+  Likewise
+  \[
+    \det(Q^{-1}AQ - t\Id) = \det\bigl(Q^{-1}(A - t\Id)Q\bigr) = \det(A - t\Id).
+  \]
+  Since $[T]_{\beta'} = Q^{-1}[T]_\beta Q$ (Thm 2.23), $\det([T]_\beta - t\Id) = \det([T]_{\beta'} - t\Id)$ for all ordered bases $\beta, \beta'$.
+\end{proof}
+
+\subsection*{Distinct eigenvalues $\Rightarrow$ independent; $n$ distinct $\Rightarrow$ diagonalizable}
+\begin{proof}
+  Let $v_1, \dots, v_k$ be eigenvectors for distinct $\lambda_1, \dots, \lambda_k$. Induct on $k$ ($k = 1$ holds since $v_1 \ne 0$). If $\sum c_i v_i = 0$, apply $T - \lambda_k I$:
+  $\sum_{i < k} c_i(\lambda_i - \lambda_k)v_i = 0$. By induction $c_i(\lambda_i - \lambda_k) = 0$, so $c_i = 0$ for $i < k$, and then $c_k v_k = 0$ gives $c_k = 0$.
+  If $\dim V = n$ and there are $n$ distinct eigenvalues, the $n$ independent eigenvectors form a basis of eigenvectors.
+\end{proof}
+
+\subsection*{$A = \mat{3 & 1 \\ 0 & 3}$ is not diagonalizable}
+\begin{proof}
+  $f(t) = (3 - t)^2$ so $\lambda = 3$ is the only eigenvalue. If $\FF^2$ had a basis $v_1, v_2$ of eigenvectors, both for $3$, then $Av = 3v$ for every $v = a_1 v_1 + a_2 v_2$, so $A = 3\Id$, a contradiction. (Equivalently $\dim E_3 = \text{nullity}\mat{0&1\\0&0} = 1 < 2$.)
+\end{proof}
+
+\subsection*{Small facts that are easy to be asked}
+\begin{itemize}
+  \item \emph{An eigenvector determines its eigenvalue:} $\lambda v = \mu v \Rightarrow (\lambda - \mu)v = 0 \Rightarrow \lambda = \mu$ since $v \ne 0$.
+  \item \emph{$E_\lambda$ is a $T$-invariant subspace:} $E_\lambda = N(T - \lambda I)$ is a subspace, and for $x \in E_\lambda$, $T(x) = \lambda x \in E_\lambda$.
+  \item \emph{$R(T)$ and $N(T)$ are $T$-invariant:} $T(R(T)) \subseteq R(T)$ trivially; if $T(x) = 0$ then $T(x) = 0 \in N(T)$.
+  \item \emph{$K_\lambda$ is a $T$-invariant subspace:} if $(T - \lambda I)^p x = 0$ and $(T - \lambda I)^q y = 0$ then $(T - \lambda I)^{\max(p,q)}(x + cy) = 0$. And $T$ commutes with $(T - \lambda I)^p$, so $(T - \lambda I)^p(T(x)) = T((T - \lambda I)^p x) = 0$.
+  \item \emph{A generalized eigenvector produces an eigenvector:} if $p$ is minimal with $(T - \lambda I)^p x = 0$, then $(T - \lambda I)^{p-1}x \ne 0$ is an eigenvector.
+  \item \emph{If $T(u) = cu$ for all $u \in V$ then $T = cI$:} this is the definition of equality of maps, since $(cI)(u) = cu$.
+\end{itemize}
+
+\subsection*{Theorem 5.20: $f_{T_W}$ divides $f_T$}
+\begin{proof}
+  Let $\gamma = \{v_1, \dots, v_k\}$ be a basis of $W$ and extend it to a basis $\beta = \{v_1, \dots, v_n\}$ of $V$. Since $T(v_i) \in W$ for $i \le k$, we get
+  \[
+    A = [T]_\beta = \mat{B_1 & B_2 \\ O & B_3}, \qquad B_1 = [T_W]_\gamma.
+  \]
+  Then, by the block-triangular determinant rule,
+  \[
+    f_T(t) = \det(A - t\Id_n) = \det\mat{B_1 - t\Id_k & B_2 \\ O & B_3 - t\Id_{n-k}} = f_{T_W}(t) \cdot \det(B_3 - t\Id_{n-k}).
+  \]
+\end{proof}
+
+\subsection*{Theorem 5.21: characteristic polynomial of a cyclic restriction}
+\begin{proof}
+  (a) Let $j$ be the largest integer such that $\{v, T(v), \dots, T^{j-1}(v)\}$ is independent ($j \ge 1$ as $v \ne 0$) and let $Z$ be its span. By maximality $T^j(v) \in Z$, so $T(Z) \subseteq Z$. Thus $Z$ is $T$-invariant and contains $v$, so $Z \supseteq W$ (the smallest such subspace). Clearly $Z \subseteq W$, so $Z = W$, $j = k$, and the set is a basis of $W$.
+
+  (b) Take $\gamma = \{v, T(v), \dots, T^{k-1}(v)\}$. From $T^k(v) = -a_0 v - \cdots - a_{k-1}T^{k-1}(v)$,
+  \[
+    [T_W]_\gamma = C = \mat{0 & 0 & \cdots & 0 & -a_0 \\ 1 & 0 & \cdots & 0 & -a_1 \\ 0 & 1 & & & \vdots \\ \vdots & & \ddots & & \vdots \\ 0 & 0 & \cdots & 1 & -a_{k-1}}.
+  \]
+  Now $\det(C - t\Id_k) = (-1)^k\det\bigl((-C) + t\Id_k\bigr)$, and by HW 4.3\#24, $\det\bigl((-C) + t\Id_k\bigr) = t^k + a_{k-1}t^{k-1} + \cdots + a_1 t + a_0$. (That exercise is proved by induction by expanding along the first row.)
+\end{proof}
+
+\subsection*{Theorem 5.22: Cayley--Hamilton}
+\begin{proof}
+  Let $f = f_T$. We show $f(T)(v) = 0$ for every $v \in V$; this is trivial for $v = 0$. For $v \ne 0$ let $W$ be the $T$-cyclic subspace generated by $v$, $k = \dim W$, and $g = f_{T_W}$. By Thm 5.21(b),
+  \[
+    g(T)(v) = (-1)^k\bigl(a_0 v + a_1 T(v) + \cdots + a_{k-1}T^{k-1}(v) + T^k(v)\bigr) = 0.
+  \]
+  By Thm 5.20, $f = q \cdot g$ for some polynomial $q$, and since polynomials in $T$ commute, $f(T)(v) = q(T)\bigl(g(T)(v)\bigr) = q(T)(0) = 0$. Hence $f(T) = T_0$. Applying this to $L_A$ gives $f_A(A) = O$.
+\end{proof}
+\begin{remark}
+  The ``fake proof'' $f(A) = \det(A - A\Id) = \det(O) = 0$ is wrong because $f(A)$ is an $n \times n$ matrix obtained by substituting $A$ into the polynomial, whereas $\det(A - A\Id)$ is a scalar; one cannot substitute a matrix for $t$ inside a determinant.
+\end{remark}
+
+\subsection*{Theorems 1 and 2 for $\FF^n$ (Lecture 13)}
+\begin{proof}
+  Let $A = \mat{v_1 & \cdots & v_k}$ be $n \times k$ and $R = \text{rref}(A)$.
+
+  \emph{Independent $\Rightarrow k \le n$, and $k = n$ gives a basis.} Independent columns of $A$ means $\Nul{A} = \{0\} = \Nul{R}$ (CCP), so every column of $R$ is a pivot column, one pivot per column in distinct rows: $k \le n$. If $k = n$, then $R = \Id_n$, so $\text{rank}(A) = n$ and $Ax = b$ is consistent for all $b$; the columns span $\FF^n$ and form a basis.
+
+  \emph{Spanning $\Rightarrow k \ge n$, and $k = n$ gives a basis.} If the columns span, $Ax = b$ is consistent for every $b$. Given $c \in \FF^n$, reverse the row operations $A \to R$ on $(R \mid c)$ to get $(A \mid b)$; so $Rx = c$ is consistent for every $c$. Hence $R$ has no zero row: $\text{rank}(R) = n \le k$. If $k = n$, $R = \Id_n$, its columns are independent, so by the CCP the columns of $A$ are independent, giving a basis.
+
+  \emph{General $V$.} If $V$ has a basis with $n$ elements, there is an isomorphism $T : V \to \FF^n$ (Thm 2.6), and $T$ and $T^{-1}$ preserve independence and spanning. So the two statements hold for $V$ and every finite basis of $V$ has $n$ elements, which defines $\dim V$.
+\end{proof}
+
+\section{Recipes for computational problems}
+
+\begin{defbox}{Diagonalize $A$ (find $Q$ and $D$)}
+  \begin{enumerate}
+    \item Compute $f(t) = \det(A - t\Id)$ and factor it. If it does not split over $\FF$, $A$ is not diagonalizable over $\FF$.
+    \item For each eigenvalue $\lambda$ with multiplicity $m$, row reduce $A - \lambda\Id$ and read off a basis of $\Nul{A - \lambda\Id}$ (vector form of the solution). If its dimension is $< m$ for any $\lambda$, $A$ is not diagonalizable.
+    \item Put the basis vectors as columns of $Q$ (same-eigenvalue columns adjacent); $D$ has the matching eigenvalues on the diagonal; check $AQ = QD$.
+  \end{enumerate}
+  For an operator $T$ on $V$ (e.g.\ $P_2(\RR)$): use a standard basis $\beta$, work with $[T]_\beta$, then translate eigenvectors back to $V$.
+\end{defbox}
+
+\begin{defbox}{Characteristic polynomial of $T$ by cyclic subspaces (HW9 pattern)}
+  Pick $v \ne 0$ and compute $v, T(v), T^2(v), \dots$ until $T^k(v) \in \Span{v, \dots, T^{k-1}(v)}$; then $\{v, \dots, T^{k-1}(v)\}$ is a basis of $W$. Write $T^k(v) = -a_0 v - \cdots - a_{k-1}T^{k-1}(v)$ and read off $f_{T_W}(t) = (-1)^k(a_0 + \cdots + a_{k-1}t^{k-1} + t^k)$. The matrix $[T_W]$ in this basis is the companion matrix with columns $\e_2, \dots, \e_k, (-a_0, \dots, -a_{k-1})^t$. If $k = \dim V$ this \emph{is} $f_T$; otherwise it is a factor of $f_T$ (Thm 5.20).
+\end{defbox}
+
+\begin{defbox}{Jordan canonical form: finding $J$ and $Q$}
+  Goal: $J$ in Jordan form and an invertible $Q$ with $Q^{-1}AQ = J$.
+  \begin{enumerate}
+    \item $f(t) = \det(A - t\Id)$; check that it splits; list the eigenvalues $\lambda$ with multiplicities $m$.
+    \item For each $\lambda$, find $\dim E_\lambda = \text{nullity}(A - \lambda\Id)$. This is the \emph{number} of Jordan blocks for $\lambda$; their sizes add to $m$.
+    \begin{itemize}
+      \item $\dim E_\lambda = m$: all blocks $1 \times 1$ (diagonal part).
+      \item $\dim E_\lambda = 1$: a single block of size $m$.
+      \item $m = 3$, $\dim E_\lambda = 2$: blocks of sizes $2$ and $1$.
+    \end{itemize}
+    \item For a block of size $2$: find an eigenvector $w$ and solve $(A - \lambda\Id)v = w$ (rref of $(A - \lambda\Id \mid w)$); the cycle is $\{w, v\}$. For size $3$: solve $(A - \lambda\Id)v_2 = v_1$ and $(A - \lambda\Id)v_3 = v_2$ in turn, with $v_1$ an eigenvector; the cycle is $\{v_1, v_2, v_3\}$.
+    \item \textbf{Trap:} if $\dim E_\lambda \ge 2$, the system $(A - \lambda\Id)v = w$ is inconsistent for most eigenvectors $w$. You need $w \in E_\lambda \cap \Col{A - \lambda\Id}$. (Or pick $v \in N\bigl((A - \lambda\Id)^2\bigr) \setminus N(A - \lambda\Id)$ and take $w = (A - \lambda\Id)v$.)
+    \item Order the basis: each cycle with the eigenvector (initial vector) first; cycles for the same $\lambda$ adjacent. $Q$ has these vectors as columns in that order; $J$ has $\lambda$ on the diagonal and a $1$ directly above the diagonal inside each block, in the same order.
+    \item Verify with $AQ = QJ$ (easier than computing $Q^{-1}$).
+  \end{enumerate}
+\end{defbox}
+
+\begin{impbox}{Worked example from lecture (p.\ 485)}
+  $A = \mat{3 & 1 & -2 \\ -1 & 0 & 5 \\ -1 & -1 & 4}$, $f(t) = -(t-3)(t-2)^2$. $A - 2\Id \to \mat{1&0&1 \\ 0&1&-3 \\ 0&0&0}$ has nullity $1$, so $A$ is not diagonalizable and the $\lambda = 2$ part is one $2 \times 2$ block. Eigenvectors: $v_1 = (-1, 2, 1)^t$ for $3$, $v_2 = (-1, 3, 1)^t$ for $2$. Solving $(A - 2\Id)v_3 = v_2$ gives $v_3 = (1, -2, 0)^t$. Then
+  \[
+    Q = \mat{-1 & -1 & 1 \\ 2 & 3 & -2 \\ 1 & 1 & 0}, \qquad J = \mat{3 & 0 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2}.
+  \]
+\end{impbox}
+
+\begin{defbox}{Determinants quickly}
+  Row reduce to upper triangular using only swaps (each flips the sign) and ``add a multiple of a row'' (no change); multiply the diagonal. Or expand along the row or column with the most zeros, using signs $(-1)^{i+j}$. Over $\CC$ simplify to $a + bi$.
+\end{defbox}
+
+\begin{defbox}{Change of basis problems}
+  To find $Q$ changing $\beta'$-coordinates into $\beta$-coordinates, write each vector of $\beta'$ in terms of $\beta$ and use the results as columns. Then $[T]_{\beta'} = Q^{-1}[T]_\beta Q$. Computing $Q^{-1}$: $(Q \mid \Id) \to (\Id \mid Q^{-1})$.
+\end{defbox}
+
+\section{Practice problems}
+
+\begin{enumerate}
+  \item Let $A = \mat{5 & -3 & 3 \\ 3 & -1 & 3 \\ 3 & -3 & 5}$ over $\RR$. Is $A$ diagonalizable? If so find $Q$ and $D$ with $Q^{-1}AQ = D$.
+  \item Find a Jordan canonical form $J$ and $Q$ with $Q^{-1}AQ = J$ for $A = \mat{1 & 1 & 0 \\ -1 & 3 & 0 \\ 0 & 0 & 2}$.
+  \item Let $T : P_2(\RR) \to P_2(\RR)$, $T(f)(x) = f(x + 1)$. Find a Jordan canonical basis and $J = [T]_\gamma$.
+  \item Let $A = \mat{1 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 2}$ and $T = L_A$ on $\RR^3$.
+  \begin{enumerate}
+    \item Find the $T$-cyclic subspace $W$ generated by $v = e_2$ and compute $f_{T_W}$. Check that it divides $f_T$.
+    \item Show that $e_3$ generates $\RR^3$, and use Thm 5.21 to compute $f_T$.
+  \end{enumerate}
+  \item Let $A = \mat{1 & 1 & 0 \\ 0 & 2 & 1 \\ 1 & 0 & 1}$. Use Cayley--Hamilton to compute $A^{-1}$.
+  \item Let $T = L_A$ for $A = \mat{1 & 2 \\ 3 & 2}$ and $\beta' = \{(1,1), (1,2)\}$. Find $Q$ (changing $\beta'$-coordinates to standard coordinates) and $[T]_{\beta'}$.
+  \item Compute $\det\mat{2 & 1 & 0 & 1 \\ 4 & 3 & 1 & 2 \\ 0 & 1 & 2 & 1 \\ 2 & 1 & 1 & 3}$ using row operations.
+  \item List all possible Jordan canonical forms (up to the order of blocks) of a matrix with characteristic polynomial $(t - 2)^2(t - 3)^3$.
+  \item Is $A = \mat{0 & 1 \\ -1 & 0}$ diagonalizable over $\RR$? Over $\CC$? If so, find $Q$, $D$.
+  \item True or false (with a counterexample or proof): (a) row-equivalent matrices are similar; (b) similar matrices are row-equivalent; (c) similar matrices have the same eigenvectors; (d) if $f_T$ splits and $\dim E_\lambda = \text{mult}(\lambda)$ for all $\lambda$ then $T$ is diagonalizable.
+  \item Proofs. (a) If $T$ is invertible with eigenvalue $\lambda$, show $\lambda \ne 0$ and $\lambda^{-1}$ is an eigenvalue of $T^{-1}$. (b) If $W_1, W_2$ are $T$-invariant, show $W_1 \cap W_2$ and $W_1 + W_2$ are $T$-invariant.
+\end{enumerate}
+
+\section{Solutions to practice problems}
+
+\begin{enumerate}
+  \item $f(t) = -(t - 5)(t - 2)^2$. $A - 2\Id = \mat{3&-3&3 \\ 3&-3&3 \\ 3&-3&3}$ has rank $1$, so $\dim E_2 = 2 = $ mult; $\dim E_5 = 1$. So $A$ is diagonalizable, with $E_2$ having basis $(1,1,0)^t, (-1,0,1)^t$ and $E_5$ having basis $(1,1,1)^t$:
+  \[
+    Q = \mat{1 & -1 & 1 \\ 1 & 0 & 1 \\ 0 & 1 & 1}, \qquad D = \mat{2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 5}.
+  \]
+  \item $f(t) = -(t-2)^3$. $A - 2\Id = \mat{-1&1&0 \\ -1&1&0 \\ 0&0&0}$ has rank $1$, so $\dim E_2 = 2$ and the blocks have sizes $2$ and $1$. Here $E_2 = \Span{(1,1,0), (0,0,1)}$ but $\Col{A - 2\Id} = \Span{(1,1,0)}$, so we must take $w = (1,1,0)^t$ (the choice $w = (0,0,1)^t$ makes $(A - 2\Id)v = w$ inconsistent). Solving $(A - 2\Id)v = w$ gives $v = (0,1,0)^t$. The cycles are $\{(1,1,0), (0,1,0)\}$ and $\{(0,0,1)\}$:
+  \[
+    Q = \mat{1 & 0 & 0 \\ 1 & 1 & 0 \\ 0 & 0 & 1}, \qquad J = \mat{2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2}.
+  \]
+  \item With $\beta = \{1, x, x^2\}$: $T(1) = 1$, $T(x) = x + 1$, $T(x^2) = x^2 + 2x + 1$, so $[T]_\beta = \mat{1&1&1 \\ 0&1&2 \\ 0&0&1}$ and $f(t) = -(t-1)^3$. $(T - I)(x^2) = 2x + 1$, $(T - I)(x) = 1$, $(T - I)(1) = 0$, so $N(T - I)$ is the constants, $\dim E_1 = 1$, and there is a single block of size $3$. The cycle generated by $x^2$ is $(T-I)^2x^2 = 2$, $(T-I)x^2 = 2x + 1$, $x^2$:
+  \[
+    \gamma = \{2,\; 2x + 1,\; x^2\}, \qquad J = \mat{1 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 1}.
+  \]
+  \item $f_T(t) = -(t-2)(t-1)^2$. (a) $v = e_2$, $T(v) = (1,1,0)$, $T^2(v) = (2,1,0) = -v + 2T(v)$. So $k = 2$ and $T^2(v) - 2T(v) + v = 0$, i.e.\ $a_0 = 1$, $a_1 = -2$, and $f_{T_W}(t) = (-1)^2(1 - 2t + t^2) = (t-1)^2$, which divides $f_T$. (b) $e_3$, $Ae_3 = (0,1,2)$, $A^2e_3 = (1,3,4)$ are independent, so $W = \RR^3$ and $k = 3$. $A^3e_3 = (4,7,8) = 4A^2e_3 - 5Ae_3 + 2e_3$, so $a_0 = -2$, $a_1 = 5$, $a_2 = -4$ and $f_T(t) = (-1)^3(-2 + 5t - 4t^2 + t^3) = -(t-2)(t-1)^2$, agreeing with the determinant.
+  \item $f(t) = \det(A - t\Id) = -t^3 + 4t^2 - 5t + 3$, so $\det(A) = 3 \ne 0$. By Cayley--Hamilton $-A^3 + 4A^2 - 5A + 3\Id = O$, so $A(A^2 - 4A + 5\Id) = 3\Id$ and
+  \[
+    A^{-1} = \tfrac{1}{3}(A^2 - 4A + 5\Id) = \tfrac{1}{3}\mat{2 & -1 & 1 \\ 1 & 1 & -1 \\ -2 & 1 & 2}.
+  \]
+  \item $Q = \mat{1&1 \\ 1&2}$, $Q^{-1} = \mat{2&-1 \\ -1&1}$, $AQ = \mat{3&5 \\ 5&7}$, so $[T]_{\beta'} = Q^{-1}AQ = \mat{1 & 3 \\ 2 & 2}$. (Sanity check: trace $3$ and $\det -4$ are preserved.)
+  \item $R_2 - 2R_1$, $R_4 - R_1$ give $\mat{2&1&0&1 \\ 0&1&1&0 \\ 0&1&2&1 \\ 0&0&1&2}$; then $R_3 - R_2$ and $R_4 - R_3$ give an upper triangular matrix with diagonal $2, 1, 1, 1$. No swaps or scalings were used, so $\det = 2$.
+  \item For $\lambda = 2$ (mult $2$) the block sizes are $(2)$ or $(1,1)$; for $\lambda = 3$ (mult $3$) they are $(3)$, $(2,1)$ or $(1,1,1)$. So there are $2 \times 3 = 6$ forms, e.g.\ for $(2)$ and $(2,1)$: $\mat{2&1 \\ 0&2} \oplus \mat{3&1&0 \\ 0&3&0 \\ 0&0&3}$ (block diagonal).
+  \item Over $\RR$: $f(t) = t^2 + 1$ does not split, so no. Over $\CC$: $f(t) = (t - i)(t + i)$ has two distinct eigenvalues, so yes. $A - i\Id = \mat{-i & 1 \\ -1 & -i}$ has null vector $(1, i)^t$; $A + i\Id$ has $(1, -i)^t$. Thus $Q = \mat{1 & 1 \\ i & -i}$, $D = \mat{i & 0 \\ 0 & -i}$.
+  \item (a) False: $\mat{1&1 \\ 0&1}$ and $\Id$ are row-equivalent (same RREF) but the only matrix similar to $\Id$ is $\Id$. (b) False: $\mat{1&1 \\ 0&0}$ and $\mat{1&0 \\ 0&0}$ are similar (both have eigenvalues $1, 0$, hence diagonalizable) but their RREFs differ. (c) False: similar matrices have the same eigenvalues, characteristic polynomial, determinant, but eigenvectors change by $Q$. (d) True: that is the diagonalizability test.
+  \item (a) Suppose $T(v) = \lambda v$, $v \ne 0$. If $\lambda = 0$ then $T(v) = 0$ contradicts injectivity, so $\lambda \ne 0$. Apply $T^{-1}$: $v = \lambda T^{-1}(v)$, so $T^{-1}(v) = \lambda^{-1}v$. (b) If $x \in W_1 \cap W_2$ then $T(x) \in W_1$ and $T(x) \in W_2$. If $w_1 \in W_1$, $w_2 \in W_2$ then $T(w_1 + w_2) = T(w_1) + T(w_2) \in W_1 + W_2$.
+\end{enumerate}
+
+\section{Common traps}
+
+\begin{itemize}
+  \item An eigenvector must be nonzero, but $0$ \emph{can} be an eigenvalue (iff $\det(A) = 0$). If $\lambda$ is a root but $A - \lambda\Id$ row reduces to something forcing $v = 0$, you made an arithmetic error: the nullspace must be nonzero.
+  \item Whether $f$ splits depends on the field ($t^2 + 1$ over $\RR$ vs.\ $\CC$).
+  \item $1 \le \dim E_\lambda \le \text{mult}(\lambda)$ always; diagonalizable needs equality for every $\lambda$ \emph{and} $f$ splitting.
+  \item $\det(A - t\Id)$ and $\det(t\Id - A)$ differ by $(-1)^n$, so be consistent. In Thm 5.21(b) the factor $(-1)^k$ is part of the answer.
+  \item $\det(A + B) \ne \det(A) + \det(B)$; $\det(cA) = c^n\det(A)$; a row swap flips the sign; scaling a row by $c$ multiplies $\det$ by $c$.
+  \item In Jordan form the $1$'s are \emph{above} the diagonal, so the eigenvector is the \emph{first} vector of each cycle: $\{(T - \lambda I)^{p-1}x, \dots, x\}$. Column order of $Q$ must match the order of the blocks of $J$.
+  \item If you rescale an eigenvector $w$ in a cycle, rescale $v$ with it, because $(A - \lambda\Id)v = w$ ties them together. You may always add a multiple of $w$ to $v$.
+  \item Cycles for one eigenvalue should stay adjacent in $J$; $J$ is unique only up to the order of the blocks.
+  \item The characteristic polynomial of the \emph{restriction} divides that of $T$, not conversely. A cyclic subspace generated by $v$ has dimension equal to the first $k$ with $T^k(v) \in \Span{v, \dots, T^{k-1}(v)}$.
+  \item In Cayley--Hamilton for matrices, the constant term $c_0$ multiplies $\Id$: $f(A) = c_nA^n + \cdots + c_1A + c_0\Id$.
+  \item Row-equivalent does not mean similar, and similar does not mean row-equivalent (Problem 10).
+  \item Linear independence of columns is about the \emph{sequence} of columns; a repeated nonzero column gives a dependent sequence even though the set is independent.
+\end{itemize}
+
+\end{document}

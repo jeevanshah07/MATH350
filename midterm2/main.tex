@@ -13,6 +13,55 @@
 
 \begin{document}
 
+\section{Uniqueness of RREF (column-by-column proof, as in lecture)}
+
+Throughout, $A, B, R, S \in M_{m \times n}(\FF)$ and $a_j, b_j, r_j, s_j$ denote their $j$th columns. (A second, equivalent two-step proof of the same theorem is given in the last section.)
+
+\begin{lma}{Column Correspondence Principle}
+  Let $A$ and $B$ be row-equivalent. Then for all $c_1, \dots, c_n \in \FF$,
+  \[
+    \sum_{j=1}^{n} c_j a_j = 0 \iff \sum_{j=1}^{n} c_j b_j = 0, \qquad \text{that is,} \qquad \Nul{A} = \Nul{B}.
+  \]
+\end{lma}
+
+\begin{proof}[Proof sketch]
+  The relation $\sum c_j a_j = 0$ is the equation $Ac = 0$ for $c = (c_1, \dots, c_n)^t$, and $\sum c_j b_j = 0$ is $Bc = 0$. Since $A$ and $B$ are row-equivalent, $B = PA$ where $P = E_k \cdots E_1$ is a product of elementary matrices, hence invertible, and $A = P^{-1}B$. If $Ac = 0$ then $Bc = PAc = 0$; if $Bc = 0$ then $Ac = P^{-1}Bc = 0$.
+\end{proof}
+
+Consequently, a linear relation among some columns of $A$ holds iff the same relation (with the same coefficients) holds among the corresponding columns of $B$; for instance
+\[
+  a_k = \sum_{j \in J} c_j a_j \iff b_k = \sum_{j \in J} c_j b_j.
+\]
+(Dependence and independence of columns refer to the \emph{sequence} of columns, not to the set.)
+
+\begin{lma}{Shape of the next column of an RREF matrix}
+  Let $R$ be in RREF and suppose the first $j - 1$ columns of $R$ contain exactly $p$ pivot columns, which are $\e_1, \dots, \e_p$ in this order. Then the column $r_j$ is exactly one of:
+  \begin{enumerate}[label=(\arabic*)]
+    \item a linear combination $r_j = \sum_{i \le p} d_i \e_i$ of these pivot columns (the $d_i$ are its entries), or
+    \item the new pivot column $r_j = \e_{p+1}$, which is not a combination of $\e_1, \dots, \e_p$.
+  \end{enumerate}
+\end{lma}
+
+\begin{proof}
+  If some row $i > p$ had a nonzero entry in a column $< j$, its leading $1$ would lie in a column $< j$, giving more than $p$ pivots among the first $j - 1$ columns. So rows $p+1, \dots, m$ are zero in columns $1, \dots, j - 1$. Now look at $r_j$. If its entries in rows $> p$ are all zero, then $r_j = \sum_{i \le p} r_{ij}\, \e_i$, which is (1). Otherwise some row $i > p$ has its first nonzero entry in column $j$, so column $j$ is a pivot column. Since the pivots of an RREF matrix move down one row at a time and rows $p+1, \dots$ are zero before column $j$, this is the pivot of row $p+1$, and the rest of the column is $0$, so $r_j = \e_{p+1}$, which is (2).
+\end{proof}
+
+\begin{thm}{Uniqueness of RREF}
+  Let $A \in M_{m \times n}(\FF)$. If $R$ and $S$ are in RREF and both are row-equivalent to $A$, then $R = S$. So the RREF of $A$ is unique (it exists by Gauss--Jordan elimination).
+\end{thm}
+
+\begin{proof}
+  Row-equivalence is an equivalence relation, so $R$ and $S$ are row-equivalent, and the Column Correspondence Principle applies to the pair $(R, S)$. We prove $r_j = s_j$ by induction on $j$.
+
+  Let $j \ge 1$ and assume $r_i = s_i$ for all $i < j$ (for $j = 1$ this is vacuous). Then the first $j - 1$ columns of $R$ and $S$ coincide, so they have the same $p$ pivot columns $\e_1, \dots, \e_p$ among them, in the same positions. By the Shape lemma there are two cases.
+
+  \textbf{Case 1:} $r_j$ is a linear combination of the pivot columns among $r_1, \dots, r_{j-1}$, say $r_j = \sum_{i \le p} d_i \e_i$. By the Column Correspondence Principle, $s_j$ is the same combination of the corresponding columns of $S$, so $s_j = \sum_{i \le p} d_i \e_i = r_j$.
+
+  \textbf{Case 2:} $r_j$ is not such a combination. By the Column Correspondence Principle, $s_j$ is not a combination of the corresponding columns of $S$ either, so by the Shape lemma applied to $S$, $s_j = \e_{p+1}$. Likewise $r_j = \e_{p+1}$, so $r_j = s_j$.
+
+  This completes the induction. Every column of $R$ equals the corresponding column of $S$, so $R = S$.
+\end{proof}
+
 \section{The Replacement Theorem}
 
 \begin{thm}{Replacement Theorem}
