@@ -1,0 +1,152 @@
+\documentclass{exam}
+\usepackage{../../shah350}
+
+\hypersetup{colorlinks=true, linktoc=section, linkcolor=blue}
+
+\pagestyle{headandfoot}
+\firstpageheadrule
+\runningheadrule
+\firstpageheader{Prof. Lepowsky \\ Linear Algebra}{Homework \#11}{\href{https://github.com/jeevanshah07/MATH350/blob/main/homework/homework11/main.tex}{\underline{Source}} \\ Jeevan Shah}
+\runningheader{Linear Algebra \\ Homework \#11}{}{Shah}
+\firstpagefooter{}{\thepage}{}
+\runningfooter{ }{\thepage}{ }
+
+\printanswers
+
+% 6.1: 2, 3, 9, 11, 12, 16b
+
+\begin{document}
+  \begin{problem}{6.1.2}
+    We have that 
+    \begin{align*}
+      \brackets{x, y} &= 2(2 + i) + (1 + i)(2) + i(1 - 2i) \\
+      &= 4 + 2i + 2 + 2i + i + 2 \\
+      &= 8 + 5i.
+    \end{align*}
+    As well, 
+    \begin{align*}
+      \left\| x \right\| = \sqrt{\brackets{x, x}} &= \Bigl(2(2) + (1 + i)(1 - i) + i(-i)\Bigr)^{1/2} \\
+      &= \left(4 + 2 + 1\right)^{1/2} \\
+      &= \sqrt{7}
+    \end{align*}
+    and 
+    \begin{align*}
+      \left\| y \right\| = \sqrt{\brackets{y, y}} &= \Bigl((2 - i)(2 + i) + 2(2) + (1 + 2i)(1 - 2i)\Bigr)^{1/2} \\
+      &= \left(5 + 4 + 5\right)^{1/2} \\
+      &= \sqrt{14}.
+    \end{align*}
+    Then, 
+    \begin{align*}
+      \left\|x  + y \right\| = \sqrt{\brackets{x + y, x + y}} &= \Bigl((4 - i)(4 + i) + (3 + i)(3 - i) + (1 + 3i)(1 - 3i)\Bigr)^{1/2} \\
+      &= \left(16 + 1 + 9 + 1 + 1 + 9\right)^{1/2} \\
+      &= \sqrt{37}.
+    \end{align*}
+    Hence, we can verify the Cauchy--Schwarz and Triangle Inequality as follows:
+    \begin{align*}
+      |\brackets{x, y}| &= |8 + 5i| = \sqrt{89} \leq \sqrt{98} = \sqrt{7}\sqrt{14} = \left\|x\right\| \cdot \left\|y\right\| \\
+      \left\|x + y\right\| &= \sqrt{37} \leq \sqrt{7} + \sqrt{14} = \|x\| + \|y\|.
+    \end{align*}
+  \end{problem}
+
+  \begin{problem}{6.1.3}
+    We have 
+    \[
+      \brackets{f, g} = \int_{0}^{1} te^{t}\,dt = te^t\big|_{0}^{1} - \int_{0}^{1} e^{t}\, dt = e - (e - 1) = 1.
+    \]
+    Also, 
+    \[
+      \left\| f \right\| = \sqrt{\brackets{f, f}} = \left(\int_{0}^{1} t^{2}\, dt\right)^{1/2} = \left(\left. \frac{t^{3}}{3}\right|_{0}^{1}\right)^{1/2} = \frac{\sqrt{3}}{3}
+    \]
+    and, 
+    \[
+      \left\|g\right\| = \sqrt{\brackets{g, g}} = \left(\int_{0}^{1}\left(e^{t}\right)^{2}\, dt\right)^{1/2} = \left(\int_{0}^{1} e^{2t}\,dt\right)^{1/2} = \left(\left.\frac{e^{2t}}{2}\right|_{0}^{1}\right)^{1/2} = \sqrt{\frac{e^{2}}{2} - \frac{1}{2}}.
+    \]
+    As well, 
+    \[
+      \|f + g\| = \sqrt{\brackets{f + g, f + g}} = \left(\int_{0}^{1}\left(t + e^t\right)^{2}\,dt\right)^{1/2} = \left(\int_{0}^{1} t^2 + 2te^t + e^{2t}\, dt\right)^{1/2} = \sqrt{\frac{e^2}{2} + \frac{11}{6}}.
+    \]
+    Hence we may verify Cauchy--Schwarz and the Triangle inequalities as follows: 
+    \begin{align*}
+      |\brackets{f, g}| &= 1 \leq \frac{\sqrt{3}}{3}\sqrt{\frac{e^2}{2} - \frac{1}{2}} = \|f\| \cdot \|g\| \\
+      \|f + g \| &= \sqrt{\frac{e^2}{2} + \frac{11}{6}} \approx 2.351 \leq 2.365 \approx \frac{\sqrt{3}}{3} + \sqrt{\frac{e^2}{2} - \frac{1}{2}} = \| f \| + \| g \|.
+    \end{align*}
+  \end{problem}
+
+  \begin{problem}{6.1.9}
+    \begin{parts}
+      \part \begin{proof}
+        Let $n \in \NN$ denote the dimension of the inner-product space. Now, since $\beta$ is a basis we have that 
+        \[
+          x = a_1 z_1 + \cdots + a_n z_n
+        \]
+        for $a_1, \dots, a_n \in \FF$ scalars and $z_1, \dots, z_n \in \beta$. Then, 
+        \begin{align*}
+          \brackets{x, x} = \brackets{\sum_{i=1}^{n} a_i z_i, x} &= \sum_{i=1}^{n} \brackets{a_i z_i, x} \tag{by linearity in the first slot} \\
+          &= \sum_{i=1}^{n} a_i \brackets{z_i, x} \\
+          &= \sum_{i=1}^{n} a_i \overline{\brackets{x, z_i}} \\
+          &= \sum_{i=1}^{n} a_i \overline{0} = 0 
+        \end{align*}
+        Thus, by Thm~6.1(d), we must have $x = 0$. 
+      \end{proof}
+
+      \part \begin{proof}
+        Suppose that $\brackets{x, z} = \brackets{y, z}$ for all $z \in \beta$ for $\beta$ a basis. Then, 
+        \[
+          \brackets{x, z} - \brackets{y, z} = \brackets{x - y, z} = 0
+        \]
+        for all $z \in \beta$. Thus, we may apply $(a)$ to $x - y$ so that $x - y = 0$ and thus $x = y$ as desired.
+      \end{proof}
+    \end{parts}
+  \end{problem}
+
+  \begin{problem}{6.1.11}
+    \begin{proof}
+      We have that 
+      \begin{align*}
+        \left\|x + y\right\|^2 = \brackets{x + y, x + y} &= \brackets{x, x + y} + \brackets{y, x + y} \\
+        &= \brackets{x, x} + \brackets{x, y} + \brackets{y, x} + \brackets{y, y} \\
+        &= \|x\|^{2} + \brackets{x, y} + \brackets{y, x} + \|y\|^2
+      \end{align*}
+      and
+      \begin{align*}
+        \left\|x - y\right\|^2 = \brackets{x - y, x - y} &= \brackets{x, x - y} - \brackets{y, x - y} \\
+        &= \brackets{x, x} - \brackets{x, y} - \brackets{y, x} + \brackets{y, y} \\
+        &= \|x\|^{2} - \brackets{x, y} - \brackets{y, x} + \|y\|^2.
+      \end{align*}
+      Now clearly, 
+      \begin{align*}
+        \|x + y\|^2 + \|x - y\|^2 &= \|x\|^2 + \brackets{x, y} + \brackets{y, x} + \|y\|^2 + \|x\|^2 - \brackets{x, y} - \brackets{y, x} + \|y\|^2 \\
+        &= 2\|x\|^2 + 2\|y\|^2
+      \end{align*}
+      as was to be shown.
+    \end{proof}
+    For parallelograms in $\RR^2$ this shows that for a parallelogram with sides $x$ and $y$, the sum of the squares of the diagonals ($x + y$ and $x - y$) is equal to the sum of the squares of its four sides (since opposite sides are equal).
+  \end{problem}
+
+  \begin{problem}{6.1.12}
+    \begin{proof}
+      We have that 
+      \begin{align*}
+        \left\|\sum_{i=1}^{k} a_i v_i\right\|^{2} = \brackets{\sum_{i=1}^{k} a_i v_i, \sum_{j=1}^{k} a_j v_j} = \sum_{i=1}^{k}\brackets{a_i v_i, \sum_{j=1}^{k} a_j v_j} &= \sum_{i = 1}^{k} \sum_{j = 1}^{k} \brackets{a_i v_i, a_j v_j}
+      \end{align*}
+      Now, notice that since $\braces{v_1, \dots, v_k}$ is an orthogonal set, 
+      \[
+        \brackets{a_i v_i, a_j v_j} = a_i \overline{a_j} \brackets{v_i, v_j} = 0
+      \]
+      when $i \neq j$. Thus, we may combine the two sums back into a single one: 
+      \[
+        \sum_{i=1}^{k} \brackets{a_i v_i, a_i v_i} = \sum_{i=1}^{k} \| a_i v_i \|^2 = \sum_{i=1}^{k} |a_i|^2 \|v_i\|^2
+      \]
+      as was to be shown.
+    \end{proof}
+  \end{problem}
+
+  \begin{problem}{6.1.16b}
+    Consider $f(t) = \max\left(0, t - \tfrac{1}{2}\right)$, which is continuous and not the zero function (for example $f(1) = \tfrac{1}{2}$). Since $f(t) = 0$ for all $t \in [0, \tfrac{1}{2}]$, 
+    \[
+      \brackets{f, f} = \int_{0}^{\frac{1}{2}} [f(t)]^2\,dt = 0
+    \]
+    even though $f \neq 0$. Thus, $\brackets{f, g}$ as defined is \textbf{not} an inner product on $\mathcal{C}([0, 1])$.
+  \end{problem}
+
+\end{document}
