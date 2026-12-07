@@ -1,0 +1,74 @@
+\documentclass{exam}
+\usepackage{../../shah350}
+
+\hypersetup{colorlinks=true, linktoc=section, linkcolor=blue}
+
+\pagestyle{headandfoot}
+\firstpageheadrule
+\runningheadrule
+\firstpageheader{Prof. Lepowsky \\ Linear Algebra}{Homework \#12}{\href{https://github.com/jeevanshah07/MATH350/blob/main/homework/homework12/main.tex}{\underline{Source}} \\ Jeevan Shah}
+\runningheader{Linear Algebra \\ Homework \#12}{}{Shah}
+\firstpagefooter{}{\thepage}{}
+\runningfooter{ }{\thepage}{ }
+
+\printanswers
+
+% 6.2: 2a, 2c, 3
+
+\begin{document}
+  \begin{problem}{6.2.2a}
+    Let $v_1 = w_1 = (1, 0, 1)$. Then 
+    \begin{align*}
+      v_2 &= w_2 - \frac{\brackets{w_2, v_1}}{\|v_1\|^2}v_1 = (0, 1, 1) - \frac{1}{2}(1, 0, 1) = \left(-\frac{1}{2}, 1, \frac{1}{2}\right) \\
+      v_3 &= w_3 - \frac{\brackets{w_3, v_1}}{\|v_1\|^2}v_1 - \frac{\brackets{w_3, v_2}}{\|v_2\|^2}v_2 = (1, 3, 3) - \frac{4}{2}(1, 0, 1) - \frac{4}{3/2}\left(-\frac{1}{2}, 1, \frac{1}{2}\right) = \left(\frac{1}{3}, \frac{1}{3}, -\frac{1}{3}\right)
+    \end{align*}
+    Since $\|v_1\|^2 = 2$, $\|v_2\|^2 = \frac{3}{2}$, and $\|v_3\|^2 = \frac{1}{3}$,
+    \[
+      \beta = \braces{u_1, u_2, u_3} = \braces{\frac{1}{\sqrt{2}}(1, 0, 1), \frac{1}{\sqrt{6}}(-1, 2, 1), \frac{1}{\sqrt{3}}(1, 1, -1)}
+    \]
+    is an orthonormal basis. Thus, 
+    \[
+      \brackets{x, u_1} = \frac{3}{\sqrt{2}}, \quad \brackets{x, u_2} = \frac{3}{\sqrt{6}}, \mand \brackets{x, u_3} = 0
+    \]
+    are the Fourier coefficients of $x$. We have 
+    \[
+      \frac{3}{\sqrt{2}} \cdot \frac{1}{\sqrt{2}}(1, 0, 1) + \frac{3}{\sqrt{6}} \cdot \frac{1}{\sqrt{6}}(-1, 2, 1) = \left(\frac{3}{2}, 0, \frac{3}{2}\right) + \left(-\frac{1}{2}, 1, \frac{1}{2}\right) = (1, 1, 2) = x
+    \]
+    by Thm~$6.5$.
+  \end{problem}
+
+  \begin{problem}{6.2.2c}
+    Let $v_1 = w_1 = 1$. Then 
+    \begin{align*}
+      v_2 &= x - \brackets{x, 1} = x - \frac{1}{2} \\
+      v_3 &= x^2 - \frac{1}{3} - \left(\frac{1}{1/12}\int_{0}^{1}\left(x^3 - \frac{x^2}{2}\right)dx\right)\left(x - \frac{1}{2}\right) = x^2 - \frac{1}{3} - \left(x - \frac{1}{2}\right) = x^2 - x + \frac{1}{6}
+    \end{align*}
+    since $\|v_2\|^2 = \frac{1}{12}$ and $\|v_3\|^2 = \frac{1}{180}$,
+    \[
+      \beta = \braces{u_1, u_2, u_3} = \braces{1, \sqrt{12}\left(x - \frac{1}{2}\right), \sqrt{180}\left(x^2 - x + \frac{1}{6}\right)}
+    \]
+    is an orthonormal basis. Thus, 
+    \begin{align*}
+      \brackets{h, u_1} &= \int_{0}^{1} (1 + x)\, dx = \frac{3}{2} \\
+      \brackets{h, u_2} &= \int_{0}^{1} \sqrt{12}\left(x - \frac{1}{2}\right)(1 + x)\,dx = \frac{\sqrt{3}}{6} \\
+      \brackets{h, u_3} &= \int_{0}^{1} \sqrt{180}\left(x^2 - x + \frac{1}{6}\right)(1 + x)\,dx = 0
+    \end{align*}
+    are the Fourier coefficients of $h$. We have 
+    \[
+      \frac{3}{2} \cdot 1 + \frac{\sqrt{3}}{6} \cdot \sqrt{12}\left(x - \frac{1}{2}\right) = \frac{3}{2} + \left(x - \frac{1}{2}\right) = 1 + x = h
+    \]
+    by Thm~$6.5$.
+  \end{problem}
+
+  \begin{problem}{6.2.3}
+    Write 
+    \[
+      \beta = \braces{u_1, u_2} = \braces{\left(\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}\right), \left(\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}}\right)}.
+    \]
+    Then $\brackets{u_1, u_2} = \frac{1}{2} - \frac{1}{2} = 0$ and $\|u_1\| = \|u_2\| = 1$, so $\beta$ is orthonormal. Thus $\beta$ is linearly independent with $2 = \dim \RR^2$ elements, so it is an orthonormal basis. Hence if $x = (3, 4)$ then 
+    \[
+      \brackets{x, u_1} = \frac{3 + 4}{\sqrt{2}} = \frac{7}{\sqrt{2}} \mand \brackets{x, u_2} = \frac{3 - 4}{\sqrt{2}} = -\frac{1}{\sqrt{2}}
+    \]
+    are the Fourier coefficients of $x = (3, 4)$ with respect to $\beta$. 
+  \end{problem}
+\end{document}
